@@ -1,15 +1,18 @@
 package voronoiaoc.byg.common.properties.blocks.grassblocks;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.IGrowable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.ConfiguredFeature;
-import net.minecraft.world.gen.feature.FlowersFeature;
+import net.minecraft.world.gen.feature.*;
+import net.minecraft.world.gen.surfacebuilders.SurfaceBuilder;
 import net.minecraft.world.server.ServerWorld;
 import voronoiaoc.byg.common.properties.blocks.spreadablesnowyblocks.SpreadableEmburBlock;
+import voronoiaoc.byg.common.world.feature.biomefeatures.BYGFeatureConfigs;
 import voronoiaoc.byg.core.byglists.BYGBlockList;
+import voronoiaoc.byg.core.byglists.BYGSBList;
 
 import java.util.List;
 import java.util.Random;
@@ -27,54 +30,11 @@ public class EmburNyliumBlock extends SpreadableEmburBlock implements IGrowable 
         return true;
     }
 
-    public void grow(ServerWorld world, Random rand, BlockPos blockPos, BlockState state) {
-        BlockPos blockpos = blockPos.up();
-        BlockState blockstate = BYGBlockList.EMBUR_ROOTS.getDefaultState();
-
-
-        for (int i = 0; i < 128; ++i) {
-            BlockPos blockpos1 = blockpos;
-            int j = 0;
-
-            while (true) {
-                if (j >= i / 16) {
-                    BlockState blockstate2 = world.getBlockState(blockpos1);
-                    if (blockstate2.getBlock() == blockstate.getBlock() && rand.nextInt(10) == 0) {
-                        ((IGrowable) blockstate.getBlock()).grow(world, rand, blockpos1, blockstate2);
-                    }
-
-                    if (!blockstate2.isAir()) {
-                        break;
-                    }
-
-                    BlockState blockstate1;
-                    if (rand.nextInt(8) == 0) {
-                        List<ConfiguredFeature<?, ?>> list = world.getBiome(blockpos1).func_242440_e().func_242496_b();
-                        if (list.isEmpty()) {
-                            continue;
-                        }
-
-                        ConfiguredFeature<?, ?> configuredfeature = list.get(0);
-                        FlowersFeature flowersfeature = (FlowersFeature)configuredfeature.feature;
-                        blockstate1 = flowersfeature.getFlowerToPlace(rand, blockpos1, configuredfeature.func_242767_c());
-                    } else {
-                        blockstate1 = blockstate;
-                    }
-
-                    if (blockstate1.isValidPosition(world, blockpos1)) {
-                        world.setBlockState(blockpos1, blockstate1, 3);
-                    }
-                    break;
-                }
-
-                blockpos1 = blockpos1.add(rand.nextInt(3) - 1, (rand.nextInt(3) - 1) * rand.nextInt(3) / 2, rand.nextInt(3) - 1);
-                if (world.getBlockState(blockpos1.down()).getBlock() != this || world.getBlockState(blockpos1).isOpaqueCube(world, blockpos1)) {
-                    break;
-                }
-
-                ++j;
-            }
+    public void grow(ServerWorld worldIn, Random rand, BlockPos pos, BlockState state) {
+        BlockState blockstate = worldIn.getBlockState(pos);
+        BlockPos blockpos = pos.up();
+        if (blockstate.isIn(BYGBlockList.EMBUR_NYLIUM)) {
+            NetherVegetationFeature.func_236325_a_(worldIn, rand, blockpos, BYGFeatureConfigs.EMBUR_ROOTS, 3, 1);
         }
-
     }
 }
