@@ -50,9 +50,9 @@ public class BorealForestTree1 extends BYGAbstractTreeFeature<BYGTreeFeatureConf
 
                     int logplacer = posY + buildTrunk;
                     BlockPos blockpos1 = new BlockPos(posX1, logplacer, posZ1);
-                    placeLog(LOG, changedBlocks, worldIn, blockpos1, boundsIn);
-                    placeLog(LOG, changedBlocks, worldIn, blockpos1.up(1), boundsIn);
-                    placeLog(LOG, changedBlocks, worldIn, blockpos1.up(2), boundsIn);
+                    placeTrunk(LOG, changedBlocks, worldIn, blockpos1, boundsIn);
+                    placeTrunk(LOG, changedBlocks, worldIn, blockpos1.up(1), boundsIn);
+                    placeTrunk(LOG, changedBlocks, worldIn, blockpos1.up(2), boundsIn);
 
                 }
 
