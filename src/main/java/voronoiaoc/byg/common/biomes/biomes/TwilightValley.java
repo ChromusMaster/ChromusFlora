@@ -40,7 +40,8 @@ public class TwilightValley extends Biome implements BiomeTools {
     public TwilightValley() {
         super(WEATHER, CATEGORY, DEPTH, SCALE, (new BiomeAmbience.Builder())
                 .setWaterColor(WATER_COLOR).setWaterFogColor(WATER_FOG_COLOR)
-                .setFogColor(12638463).withGrassColor(GRASS_COLOR)
+                .setFogColor(12638463)
+                .withGrassColor(GRASS_COLOR)
                 .withFoliageColor(FOLIAGE_COLOR)
                 .setMoodSound(new MoodSoundAmbience(SoundEvents.AMBIENT_CRIMSON_FOREST_MOOD, 6000, 8, 2.0D))
                 .setParticle(new ParticleEffectAmbience(ParticleTypes.END_ROD, 0.00028F))
@@ -85,6 +86,7 @@ public class TwilightValley extends Biome implements BiomeTools {
         BYGFeatures.addRockyStoneBoulder(GENERATION_SETTINGS);
         BYGFeatures.addGrasslandBoulders(GENERATION_SETTINGS);
 
+        SPAWN_SETTINGS.withSpawner(EntityClassification.CREATURE, new MobSpawnInfo.Spawners(EntityType.FOX, 8, 2, 4));
         SPAWN_SETTINGS.withSpawner(EntityClassification.CREATURE, new MobSpawnInfo.Spawners(EntityType.SHEEP, 12, 4, 4));
         SPAWN_SETTINGS.withSpawner(EntityClassification.CREATURE, new MobSpawnInfo.Spawners(EntityType.PIG, 10, 4, 4));
         SPAWN_SETTINGS.withSpawner(EntityClassification.CREATURE, new MobSpawnInfo.Spawners(EntityType.CHICKEN, 10, 4, 4));
