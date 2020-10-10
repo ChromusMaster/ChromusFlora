@@ -36,7 +36,7 @@ public class IvisFields extends BYGBiome {
         super(WEATHER, CATEGORY, DEPTH, SCALE, (new BiomeAmbience.Builder())
                 .setWaterColor(WATER_COLOR)
                 .setWaterFogColor(WATER_FOG_COLOR)
-                .setFogColor(8339307)
+                .setFogColor(10518688)
                 .withSkyColor(0)
                 .setParticle(new ParticleEffectAmbience(ParticleTypes.WITCH, 0.00428F))
                 .setAmbientSound(SoundEvents.AMBIENT_BASALT_DELTAS_LOOP)
