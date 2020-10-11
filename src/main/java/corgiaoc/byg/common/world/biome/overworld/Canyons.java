@@ -4,14 +4,18 @@ import corgiaoc.byg.common.world.biome.BYGBiome;
 import corgiaoc.byg.common.world.biome.BYGDefaultBiomeFeatures;
 import corgiaoc.byg.common.world.biome.BiomeUtil;
 import corgiaoc.byg.core.BYGBlocks;
+import corgiaoc.byg.core.world.BYGBiomes;
 import corgiaoc.byg.core.world.BYGSurfaceBuilders;
 import corgiaoc.byg.core.world.util.WorldGenRegistrationHelper;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraft.world.biome.*;
+import net.minecraft.world.gen.INoiseRandom;
 import net.minecraft.world.gen.surfacebuilders.ConfiguredSurfaceBuilder;
 import net.minecraft.world.gen.surfacebuilders.SurfaceBuilderConfig;
+
+import javax.annotation.Nullable;
 
 public class Canyons extends BYGBiome {
     static final ConfiguredSurfaceBuilder SURFACE_BUILDER = WorldGenRegistrationHelper.createConfiguredSurfaceBuilder("canyons", new ConfiguredSurfaceBuilder<>(BYGSurfaceBuilders.CANYONS, new SurfaceBuilderConfig(BYGBlocks.OVERGROWN_STONE.getDefaultState(), Blocks.STONE.getDefaultState(), Blocks.STONE.getDefaultState())));
@@ -34,7 +38,16 @@ public class Canyons extends BYGBiome {
 
     @Override
     public Biome getRiver() {
-        return null;
+        return this.getBiome();
+    }
+
+    @Nullable
+    @Override
+    public Biome getEdges(INoiseRandom rand, Biome north, Biome west, Biome south, Biome east) {
+        if (north != this.getBiome() || west != this.getBiome() || south != this.getBiome() || east != this.getBiome())
+            return BYGBiomes.CANYON_EDGE;
+        else
+            return null;
     }
 
     static {
