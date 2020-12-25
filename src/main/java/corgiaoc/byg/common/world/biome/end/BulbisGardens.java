@@ -63,7 +63,7 @@ public class BulbisGardens extends BYGEndBiome {
         GENERATION_SETTINGS.withStructure(StructureFeatures.END_CITY).withFeature(GenerationStage.Decoration.SURFACE_STRUCTURES, Features.END_GATEWAY);
         BYGDefaultBiomeFeatures.addBulbisTrees(GENERATION_SETTINGS);
         BYGDefaultBiomeFeatures.addPurpleBulbisTrees(GENERATION_SETTINGS);
-        BYGDefaultBiomeFeatures.addLargeLake(GENERATION_SETTINGS);
+        BYGDefaultBiomeFeatures.addBulbisLake(GENERATION_SETTINGS);
         BYGDefaultBiomeFeatures.addBulbisOddity(GENERATION_SETTINGS);
         BYGDefaultBiomeFeatures.addBulbisAnomaly(GENERATION_SETTINGS);
         BYGDefaultBiomeFeatures.addEnderLily(GENERATION_SETTINGS);
