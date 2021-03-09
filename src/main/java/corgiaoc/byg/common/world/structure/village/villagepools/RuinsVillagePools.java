@@ -10,7 +10,7 @@ import net.minecraft.world.gen.feature.jigsaw.JigsawPiece;
 import net.minecraft.world.gen.feature.template.ProcessorLists;
 
 public class RuinsVillagePools {
-   public static final JigsawPattern codec2 = JigsawPatternRegistry.func_244094_a(new JigsawPattern(new ResourceLocation("byg:village/ruins/town_centers"),
+   public static final JigsawPattern RuinsVillageJigsaw = JigsawPatternRegistry.func_244094_a(new JigsawPattern(new ResourceLocation("byg:village/ruins/town_centers"),
            new ResourceLocation("empty"),
            ImmutableList.of(Pair.of(JigsawPiece.func_242851_a("byg:village/ruins/town_centers/ruins_meeting_point_1", ProcessorLists.field_244107_g), 30),
                    Pair.of(JigsawPiece.func_242851_a("byg:village/ruins/town_centers/ruins_meeting_point_2", ProcessorLists.field_244107_g), 30),
