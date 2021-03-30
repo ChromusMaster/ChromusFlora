@@ -53,9 +53,17 @@ public class GuianaShield extends BYGBiome {
     @Override
     public WeightedList<Biome> getHills() {
         WeightedList<Biome> biomeWeightedList = new WeightedList<>();
-        biomeWeightedList.add(BYGBiomes.GUIANA_CLEARING, 7);
+        biomeWeightedList.add(BYGBiomes.GUIANA_CLEARING, 8);
+        biomeWeightedList.add(BYGBiomes.GUIANA_SPRINGS, 2);
         return biomeWeightedList;
     }
+
+    @Nullable
+    @Override
+    public Biome getEdge() {
+        return BYGBiomes.GUIANA_CLEARING;
+    }
+
 
     @Override
     public BiomeDictionary.Type[] getBiomeDictionary() {
