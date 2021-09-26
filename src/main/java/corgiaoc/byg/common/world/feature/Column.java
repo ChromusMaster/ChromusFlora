@@ -37,7 +37,7 @@ public class Column extends Feature<NoisySphereConfig> {
         BlockPos.MutableBlockPos mutable2 = new BlockPos.MutableBlockPos().set(mutable);
         int stackHeight = random.nextInt(config.getMaxPossibleHeight()) + config.getMinHeight();
         int xRadius = config.getRandomXRadius(random);
-        int yRadius = config.getRandomYRadius(random) + 10;
+        int yRadius = config.getRandomYRadius(random) * 2 + 10;
         int zRadius = config.getRandomZRadius(random);
 
         for (int stackIDX = 0; stackIDX < 2; stackIDX++) {
