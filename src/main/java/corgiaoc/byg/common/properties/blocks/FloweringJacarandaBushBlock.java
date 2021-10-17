@@ -17,12 +17,10 @@ import java.util.Random;
 public class FloweringJacarandaBushBlock extends JacarandaBushBlock implements BonemealableBlock {
     public static final IntegerProperty STAGE = BlockStateProperties.STAGE;
     private final TreeSpawner tree;
-    private final int taskRange;
 
     public FloweringJacarandaBushBlock(Properties properties, TreeSpawner tree, int taskRange) {
         super(properties);
         this.tree = tree;
-        this.taskRange = taskRange;
         this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0));
     }
 
