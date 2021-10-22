@@ -6,16 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
+          "functions": [
             {
-              "condition": "minecraft:block_state_property",
-              "block": "byg:cattail",
-              "properties": {
-                "half": "lower"
-              }
+              "function": "minecraft:set_count",
+              "count": 2
             }
           ],
-          "name": "byg:cattail"
+          "name": "byg:cattail_sprout"
         }
       ],
       "conditions": [
