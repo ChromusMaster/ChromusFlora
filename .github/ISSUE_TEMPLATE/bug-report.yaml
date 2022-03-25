@@ -1,7 +1,7 @@
 name: Bug Report
-description: File a bug report
+description: Report any bugs here! Report crashes using "Crash Report"
 title: "[Bug]: "
-labels: [ bug ]
+labels: [ "Bug" ]
 body:
   - type: markdown
     attributes:
@@ -10,12 +10,30 @@ body:
         -Reset your configs! Configurations typically change between mod updates and are typically the most common causes of crashes. To reset your configs, move your existing configs to a seperate directory that isn't your MC installation directory, run the game, and update the values from your old config in the newly generated config!
 
         -Isolate this mod on its own and attempt to reproduce the crash with the mod. If it works on its own, this is more than likely a mod incompatibility. Please make sure to mention whether or not this is a mod incompatibility in the "What Happened" section of this issue!
+  - type: dropdown
+    id: minecraft-version
+    attributes:
+      label: Minecraft Version
+      description: What Minecraft version are you using? If your version isn't listed here, we don't support it.
+      options:
+        - 1.18.2
+        - 1.16.5
+    validations:
+      required: true
   - type: input
     id: mod-version
     attributes:
-      label: Mod Version
+      label: BYG Versions
       description: What version of the mod are you using?
       placeholder: ex. 1.2.1
+    validations:
+      required: true
+  - type: input
+    id: terrablender-version
+    attributes:
+      label: Terrablender
+      description: What version of Terrablender are you using? Terrablender is a required mod for BYG in 1.18+, if you're using 1.16, specify N/A.
+      placeholder: ex. 1.1.0.94
     validations:
       required: true
   - type: dropdown
@@ -24,8 +42,9 @@ body:
       label: Mod Loader
       description: What Mod Loader are you running?
       options:
-        - Fabric
         - Forge
+        - Fabric
+        - Quilt
     validations:
       required: true
   - type: input
@@ -36,16 +55,26 @@ body:
       placeholder: ex. 36.0.45
     validations:
       required: true
+  - type: dropdown
+    id: bug-type
+    attributes:
+      label: Bug Severity
+      description: Would you describe the bug as minor or major? Something minor would be a missing loot table. An example of something major would be a mod incompatibility. Just use good judgement when specifying the severity and the impact on gameplay.
+      options:
+        - Major
+        - Minor
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: Please give a thorough explanation of what happened. Attach/Link relevant images/files in relation to the issue!
+      description: Please give a thorough explanation of the issue(s) you found. Attach/Link relevant images/files in relation to the issue(s)!
       placeholder: Tell us what you see!
     validations:
       required: true
   - type: textarea
-    id: logs
+    id: latest-log
     attributes:
       label: latest.log
       description: Please upload your latest.log file directly here or use https://gist.github.com/ and leave the link here.
