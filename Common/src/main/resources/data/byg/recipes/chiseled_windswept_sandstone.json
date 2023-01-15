@@ -1,8 +1,15 @@
 {
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "byg:white_sandstone"
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "item": "byg:windswept_sandstone_slab"
+    }
   },
-  "result": "byg:white_chiseled_sandstone",
-  "count": 1
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "item": "byg:chiseled_windswept_chiseled_sandstone"
+  }
 }
