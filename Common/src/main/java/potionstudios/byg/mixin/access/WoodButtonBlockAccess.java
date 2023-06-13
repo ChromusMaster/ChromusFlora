@@ -2,6 +2,7 @@ package potionstudios.byg.mixin.access;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
@@ -9,7 +10,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface WoodButtonBlockAccess {
 
     @Invoker("woodenButton")
-    static ButtonBlock byg_create() {
+    static ButtonBlock byg_create(BlockSetType type) {
         throw new Error("Mixin did not apply!");
     }
 }
